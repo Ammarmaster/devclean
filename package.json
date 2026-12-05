@@ -1,0 +1,41 @@
+{
+  "name": "devclean",
+  "version": "0.1.0",
+  "description": "Find and delete node_modules, Gradle, Flutter, Rust, Python and other build caches you forgot about. Zero dependencies.",
+  "type": "module",
+  "bin": {
+    "devclean": "bin/devclean.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "scripts": {
+    "start": "node bin/devclean.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "node_modules",
+    "cleanup",
+    "disk-space",
+    "cli",
+    "npkill",
+    "gradle",
+    "flutter",
+    "rust",
+    "cargo",
+    "venv",
+    "build-cache",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ammarmaster/devclean.git"
+  },
+  "bugs": "https://github.com/Ammarmaster/devclean/issues",
+  "homepage": "https://github.com/Ammarmaster/devclean#readme"
+}

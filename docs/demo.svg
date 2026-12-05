@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace" font-size="14">
+<rect width="860" height="470" rx="12" fill="#161a23"/>
+<path d="M12 0h836a12 12 0 0 1 12 12v24H0V12A12 12 0 0 1 12 0z" fill="#232837"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/>
+<circle cx="42" cy="18" r="6" fill="#febc2e"/>
+<circle cx="62" cy="18" r="6" fill="#28c840"/>
+<text x="430" y="23" fill="#7d8597" text-anchor="middle" font-size="13">npx devclean ~/code</text>
+<rect x="20" y="52" width="84" height="21" rx="3" fill="#e6e9ef"/><text x="62" y="67" fill="#161a23" font-weight="bold" text-anchor="middle">devclean</text>
+<text x="116" y="67" fill="#7d8597">~/code</text><text x="840" y="67" fill="#5fd38d" text-anchor="end">✓ scanned 4,210 folders</text>
+<text x="20" y="94"><tspan fill="#e6e9ef" font-weight="bold">40</tspan><tspan fill="#c8ccd6"> folders · </tspan><tspan fill="#ff6b6b" font-weight="bold">13.1 GB</tspan><tspan fill="#c8ccd6"> reclaimable · </tspan><tspan fill="#e6e9ef" font-weight="bold">2 selected (4.4 GB)</tspan></text>
+<g fill="#5c6373"><text x="150" y="128" text-anchor="end">SIZE▾</text><text x="210" y="128" text-anchor="end">AGE</text><text x="232" y="128">TYPE</text><text x="322" y="128">PATH</text></g>
+<rect x="12" y="137" width="836" height="22" rx="4" fill="#262c3b"/><text x="20" y="153" fill="#5ccfe6">❯</text>
+<text x="38" y="153" fill="#5fd38d">●</text>
+<text x="150" y="153" fill="#ff6b6b" text-anchor="end" font-weight="bold">3.4 GB</text>
+<text x="210" y="153" fill="#f2c94c" text-anchor="end">3mo</text>
+<text x="232" y="153" fill="#5ccfe6">flutter</text>
+<text x="322" y="153"><tspan fill="#7d8597">clothing-erp/mobile/</tspan><tspan fill="#e6e9ef" font-weight="bold">build</tspan></text>
+<text x="38" y="177" fill="#5fd38d">●</text>
+<text x="150" y="177" fill="#ff6b6b" text-anchor="end" font-weight="bold">2.7 GB</text>
+<text x="210" y="177" fill="#f2c94c" text-anchor="end">2mo</text>
+<text x="232" y="177" fill="#5ccfe6">flutter</text>
+<text x="322" y="177"><tspan fill="#7d8597">store-app/</tspan><tspan fill="#e6e9ef" font-weight="bold">build</tspan></text>
+<text x="38" y="201" fill="#5c6373">○</text>
+<text x="150" y="201" fill="#f2c94c" text-anchor="end">983 MB</text>
+<text x="210" y="201" fill="#5c6373" text-anchor="end">3w</text>
+<text x="232" y="201" fill="#5fd38d">node</text>
+<text x="322" y="201"><tspan fill="#7d8597">dashboard/</tspan><tspan fill="#e6e9ef" font-weight="bold">.next</tspan></text>
+<text x="38" y="225" fill="#5c6373">○</text>
+<text x="150" y="225" fill="#f2c94c" text-anchor="end">825 MB</text>
+<text x="210" y="225" fill="#f2c94c" text-anchor="end">8w</text>
+<text x="232" y="225" fill="#5fd38d">node</text>
+<text x="322" y="225"><tspan fill="#7d8597">landing-site/</tspan><tspan fill="#e6e9ef" font-weight="bold">node_modules</tspan></text>
+<text x="38" y="249" fill="#5c6373">○</text>
+<text x="150" y="249" fill="#f2c94c" text-anchor="end">583 MB</text>
+<text x="210" y="249" fill="#5c6373" text-anchor="end">9d</text>
+<text x="232" y="249" fill="#7aa2f7">gradle</text>
+<text x="322" y="249"><tspan fill="#7d8597">android-app/app/</tspan><tspan fill="#e6e9ef" font-weight="bold">build</tspan></text>
+<text x="38" y="273" fill="#5c6373">○</text>
+<text x="150" y="273" fill="#f2c94c" text-anchor="end">476 MB</text>
+<text x="210" y="273" fill="#5c6373" text-anchor="end">3w</text>
+<text x="232" y="273" fill="#5fd38d">node</text>
+<text x="322" y="273"><tspan fill="#7d8597">sql-playground/</tspan><tspan fill="#e6e9ef" font-weight="bold">node_modules</tspan></text>
+<text x="38" y="297" fill="#5c6373">○</text>
+<text x="150" y="297" fill="#f2c94c" text-anchor="end">412 MB</text>
+<text x="210" y="297" fill="#f2c94c" text-anchor="end">5mo</text>
+<text x="232" y="297" fill="#f2c94c">rust</text>
+<text x="322" y="297"><tspan fill="#7d8597">image-tool/</tspan><tspan fill="#e6e9ef" font-weight="bold">target</tspan></text>
+<text x="38" y="321" fill="#5c6373">○</text>
+<text x="150" y="321" fill="#f2c94c" text-anchor="end">308 MB</text>
+<text x="210" y="321" fill="#f2c94c" text-anchor="end">2mo</text>
+<text x="232" y="321" fill="#5ccfe6">flutter</text>
+<text x="322" y="321"><tspan fill="#7d8597">store-app/</tspan><tspan fill="#e6e9ef" font-weight="bold">.dart_tool</tspan></text>
+<text x="38" y="345" fill="#5c6373">○</text>
+<text x="150" y="345" fill="#c8ccd6" text-anchor="end">190 MB</text>
+<text x="210" y="345" fill="#5c6373" text-anchor="end">12d</text>
+<text x="232" y="345" fill="#7aa2f7">python</text>
+<text x="322" y="345"><tspan fill="#7d8597">ai-backend/</tspan><tspan fill="#e6e9ef" font-weight="bold">.venv</tspan></text>
+<text x="38" y="369" fill="#5c6373">○</text>
+<text x="150" y="369" fill="#c8ccd6" text-anchor="end">131 MB</text>
+<text x="210" y="369" fill="#f2c94c" text-anchor="end">1y</text>
+<text x="232" y="369" fill="#bb9af7">dotnet</text>
+<text x="322" y="369"><tspan fill="#7d8597">old-api/</tspan><tspan fill="#e6e9ef" font-weight="bold">bin</tspan></text>
+<text x="20" y="400" fill="#5c6373">1-10 of 40</text>
+<text x="20" y="440"><tspan fill="#e6e9ef" font-weight="bold">↑↓</tspan><tspan fill="#5c6373"> move</tspan><tspan fill="#5c6373"> · </tspan><tspan fill="#e6e9ef" font-weight="bold">space</tspan><tspan fill="#5c6373"> select</tspan><tspan fill="#5c6373"> · </tspan><tspan fill="#e6e9ef" font-weight="bold">a</tspan><tspan fill="#5c6373"> all</tspan><tspan fill="#5c6373"> · </tspan><tspan fill="#e6e9ef" font-weight="bold">o</tspan><tspan fill="#5c6373"> older than 30d</tspan><tspan fill="#5c6373"> · </tspan><tspan fill="#e6e9ef" font-weight="bold">s</tspan><tspan fill="#5c6373"> sort</tspan><tspan fill="#5c6373"> · </tspan><tspan fill="#e6e9ef" font-weight="bold">enter</tspan><tspan fill="#5c6373"> delete</tspan><tspan fill="#5c6373"> · </tspan><tspan fill="#e6e9ef" font-weight="bold">q</tspan><tspan fill="#5c6373"> quit</tspan></text>
+</svg>
