@@ -29,6 +29,7 @@ export const RULES = [
   { type: 'elixir', dirs: ['_build', 'deps'], markers: ['mix.exs'], rebuild: 'mix deps.get' },
   { type: 'zig', dirs: ['zig-out', 'zig-cache', '.zig-cache'], markers: ['build.zig'], rebuild: 'zig build' },
   { type: 'haskell', dirs: ['.stack-work'], markers: ['stack.yaml'], rebuild: 'stack build' },
+  { type: 'unity', dirs: ['Library', 'Temp', 'obj'], markers: ['ProjectSettings'], rebuild: 'rebuilt on next Unity Editor open' },
 ];
 
 export const TYPES = [...new Set(RULES.map((r) => r.type))];

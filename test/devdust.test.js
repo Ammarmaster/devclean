@@ -39,6 +39,11 @@ function fixture() {
   file(root, 'app/android/.gradle/cache', 600);
   file(root, 'dotnet/Api.csproj', 1);
   file(root, 'dotnet/bin/Debug/api.dll', 250);
+  file(root, 'game/ProjectSettings/ProjectVersion.txt', 1);
+  file(root, 'game/Library/ArtifactDB', 1200);
+  file(root, 'game/Temp/worker.tmp', 300);
+  file(root, 'game/obj/Debug/Assembly.dll', 200);
+  file(root, 'loose-unity/Library/keep.txt', 10); // Library without ProjectSettings: untouched
   file(root, 'loose/target/notmine.txt', 10); // target without Cargo.toml / pom.xml: untouched
   file(root, 'repo/.git/node_modules/x', 10); // .git is never entered
   file(root, 'repo/package.json', 1);
@@ -79,6 +84,8 @@ test('matchRule needs the right marker next to the folder', () => {
   assert.equal(matchRule('target', new Set(['pom.xml']))?.type, 'maven');
   assert.equal(matchRule('build', new Set(['package.json'])), null);
   assert.equal(matchRule('bin', new Set(['Web.csproj']))?.type, 'dotnet');
+  assert.equal(matchRule('Library', new Set(['ProjectSettings']))?.type, 'unity');
+  assert.equal(matchRule('Library', new Set(['Assets'])) , null);
   assert.equal(matchRule('target', new Set(['Cargo.toml']), ['node']), null);
 });
 
@@ -92,6 +99,9 @@ test('scan finds exactly the regenerable folders', async () => {
       'app/build',
       'crate/target',
       'dotnet/bin',
+      'game/Library',
+      'game/Temp',
+      'game/obj',
       'py/.venv',
       'py/env/inner/node_modules',
       'web/.next',
@@ -102,6 +112,7 @@ test('scan finds exactly the regenerable folders', async () => {
     assert.equal(byRel['crate/target'].type, 'rust');
     assert.equal(byRel['app/build'].type, 'flutter');
     assert.equal(byRel['app/android/.gradle'].type, 'gradle');
+    assert.equal(byRel['game/Library'].type, 'unity');
     assert.ok(byRel['web/node_modules'].mtimeMs > 0);
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -135,7 +146,7 @@ test('CLI --delete --yes removes matches and keeps everything else', () => {
 
     const json = spawnSync(process.execPath, [BIN, root, '--json', '--min-size', '1kb'], { encoding: 'utf8' });
     const rows = JSON.parse(json.stdout);
-    assert.deepEqual(rows.map((r) => path.basename(r.path)).sort(), ['node_modules', 'target']);
+    assert.deepEqual(rows.map((r) => path.basename(r.path)).sort(), ['Library', 'node_modules', 'target']);
 
     const res = spawnSync(process.execPath, [BIN, root, '--only', 'node,rust', '--delete', '--yes'], { encoding: 'utf8', env: { ...process.env, NO_COLOR: '1' } });
     assert.equal(res.status, 0, res.stderr);
@@ -145,6 +156,7 @@ test('CLI --delete --yes removes matches and keeps everything else', () => {
     assert.ok(existsSync(path.join(root, 'web/package.json')));
     assert.ok(existsSync(path.join(root, 'web/build/keep.txt')));
     assert.ok(existsSync(path.join(root, 'py/.venv')));
+    assert.ok(existsSync(path.join(root, 'game/Library')));
     assert.ok(existsSync(path.join(root, 'loose/target/notmine.txt')));
   } finally {
     rmSync(root, { recursive: true, force: true });

@@ -45,6 +45,7 @@ devdust only touches folders that your tools **rebuild on the next install or bu
 | elixir | `_build` `deps` | `mix.exs` | `mix deps.get` |
 | zig | `zig-out` `zig-cache` `.zig-cache` | `build.zig` | `zig build` |
 | haskell | `.stack-work` | `stack.yaml` | `stack build` |
+| unity | `Library` `Temp` `obj` | `ProjectSettings` | reopened in Unity Editor |
 
 A `build` folder next to `package.json` is **not** touched, because some projects commit it. A `target` folder with no `Cargo.toml` or `pom.xml` next to it is **not** touched either.
 
