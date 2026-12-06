@@ -4,8 +4,8 @@
 <circle cx="22" cy="18" r="6" fill="#ff5f57"/>
 <circle cx="42" cy="18" r="6" fill="#febc2e"/>
 <circle cx="62" cy="18" r="6" fill="#28c840"/>
-<text x="430" y="23" fill="#7d8597" text-anchor="middle" font-size="13">npx devclean ~/code</text>
-<rect x="20" y="52" width="84" height="21" rx="3" fill="#e6e9ef"/><text x="62" y="67" fill="#161a23" font-weight="bold" text-anchor="middle">devclean</text>
+<text x="430" y="23" fill="#7d8597" text-anchor="middle" font-size="13">npx devdust ~/code</text>
+<rect x="20" y="52" width="84" height="21" rx="3" fill="#e6e9ef"/><text x="62" y="67" fill="#161a23" font-weight="bold" text-anchor="middle">devdust</text>
 <text x="116" y="67" fill="#7d8597">~/code</text><text x="840" y="67" fill="#5fd38d" text-anchor="end">✓ scanned 4,210 folders</text>
 <text x="20" y="94"><tspan fill="#e6e9ef" font-weight="bold">40</tspan><tspan fill="#c8ccd6"> folders · </tspan><tspan fill="#ff6b6b" font-weight="bold">13.1 GB</tspan><tspan fill="#c8ccd6"> reclaimable · </tspan><tspan fill="#e6e9ef" font-weight="bold">2 selected (4.4 GB)</tspan></text>
 <g fill="#5c6373"><text x="150" y="128" text-anchor="end">SIZE▾</text><text x="210" y="128" text-anchor="end">AGE</text><text x="232" y="128">TYPE</text><text x="322" y="128">PATH</text></g>

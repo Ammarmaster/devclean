@@ -11,7 +11,7 @@ import { scan } from '../src/scan.js';
 import { parseArgs } from '../src/cli.js';
 import { renderFrame } from '../src/ui.js';
 
-const BIN = fileURLToPath(new URL('../bin/devclean.js', import.meta.url));
+const BIN = fileURLToPath(new URL('../bin/devdust.js', import.meta.url));
 
 function file(root, rel, bytes = 0) {
   const p = path.join(root, rel);
@@ -20,7 +20,7 @@ function file(root, rel, bytes = 0) {
 }
 
 function fixture() {
-  const root = mkdtempSync(path.join(os.tmpdir(), 'devclean-'));
+  const root = mkdtempSync(path.join(os.tmpdir(), 'devdust-'));
   file(root, 'web/package.json', 2);
   file(root, 'web/node_modules/react/index.js', 1000);
   file(root, 'web/node_modules/react/node_modules/x/a.js', 500); // nested: counted, not listed

@@ -12,10 +12,10 @@ import { c, colorSize, colorType, sortTargets } from './ui.js';
 const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 
 const HELP = `
-  ${c.bold('devclean')} ${c.dim(`v${VERSION}`)}  Find and delete node_modules, build caches and virtualenvs you forgot about.
+  ${c.bold('devdust')} ${c.dim(`v${VERSION}`)}  Find and delete node_modules, build caches and virtualenvs you forgot about.
 
   ${c.bold('Usage')}
-    npx devclean [path] [options]        ${c.dim('path defaults to the current folder')}
+    npx devdust [path] [options]        ${c.dim('path defaults to the current folder')}
 
   ${c.bold('Options')}
     -o, --older-than <age>   only projects untouched for this long  ${c.dim('30d, 8w, 6m, 1y')}
@@ -33,9 +33,9 @@ const HELP = `
     ↑/↓ or j/k move · space select · a select all · o select stale · s sort · enter delete · q quit
 
   ${c.bold('Examples')}
-    npx devclean ~/code
-    npx devclean ~/code --older-than 3m --min-size 200mb --list
-    npx devclean . --only node,rust --delete --dry-run
+    npx devdust ~/code
+    npx devdust ~/code --older-than 3m --min-size 200mb --list
+    npx devdust . --only node,rust --delete --dry-run
 `;
 
 export function parseArgs(argv) {
@@ -67,7 +67,7 @@ export function parseArgs(argv) {
       case '-y': case '--yes': opts.yes = true; break;
       case '--dry-run': opts.dryRun = true; break;
       default:
-        if (arg.startsWith('-')) throw new Error(`Unknown option ${arg}. Run devclean --help`);
+        if (arg.startsWith('-')) throw new Error(`Unknown option ${arg}. Run devdust --help`);
         if (opts.root) throw new Error(`Only one path please (got "${opts.root}" and "${arg}")`);
         opts.root = arg;
     }
@@ -146,7 +146,7 @@ export async function main(argv = process.argv.slice(2)) {
       startScan: (handlers) => scan(root, { only: opts.only, ...handlers }),
     });
     if (result.deleted) {
-      console.log(`\n  ${c.green('✨')} devclean freed ${c.green(c.bold(formatBytes(result.freed)))} across ${result.deleted} folder${result.deleted === 1 ? '' : 's'}.`);
+      console.log(`\n  ${c.green('✨')} devdust freed ${c.green(c.bold(formatBytes(result.freed)))} across ${result.deleted} folder${result.deleted === 1 ? '' : 's'}.`);
       console.log(c.dim('     If it helped, a ⭐ on GitHub helps others find it.\n'));
     } else {
       const left = result.targets.filter(filter).reduce((s, t) => s + (t.bytes || 0), 0);

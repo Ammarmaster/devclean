@@ -70,7 +70,7 @@ export function renderFrame(state, cols, rows) {
   const status = state.scanning
     ? c.cyan(`${SPINNER[state.tick % SPINNER.length]} scanning ${state.dirs.toLocaleString()} folders`)
     : c.green(`✓ scanned ${state.dirs.toLocaleString()} folders`);
-  lines.push(` ${c.inverse(c.bold(' devclean '))} ${c.dim(truncLeft(state.root, Math.max(10, cols - 48)))}   ${status}`);
+  lines.push(` ${c.inverse(c.bold(' devdust '))} ${c.dim(truncLeft(state.root, Math.max(10, cols - 48)))}   ${status}`);
   lines.push(
     ` ${c.bold(String(live.length))} folders · ${colorSize(total)} reclaimable` +
       (selected.length ? ` · ${c.bold(`${selected.length} selected (${formatBytes(selBytes)})`)}` : '') +

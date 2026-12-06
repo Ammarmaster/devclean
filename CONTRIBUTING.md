@@ -1,23 +1,23 @@
-# Contributing to devclean
+# Contributing to devdust
 
-Thanks for helping! devclean deletes files, so the bar is **safe by default**.
+Thanks for helping! devdust deletes files, so the bar is **safe by default**.
 
 ## Setup
 
 ```bash
-git clone https://github.com/Ammarmaster/devclean.git
-cd devclean
+git clone https://github.com/Ammarmaster/devdust.git
+cd devdust
 npm test              # no install step: there are no dependencies
-node bin/devclean.js ~/code --list
+node bin/devdust.js ~/code --list
 ```
 
 ## Adding an ecosystem
 
 1. Add a rule to [`src/rules.js`](src/rules.js): the folder names, the marker file that must sit next to them, and the command that rebuilds them.
-2. Add the case to the fixture in [`test/devclean.test.js`](test/devclean.test.js), including a look-alike folder that must **not** match.
+2. Add the case to the fixture in [`test/devdust.test.js`](test/devdust.test.js), including a look-alike folder that must **not** match.
 3. Add a row to the table in the README.
 
-Only add folders that a tool regenerates on its own. If a folder can hold hand-written or committed work (`dist`, `out`, `lib`, `public`), it does not belong in devclean.
+Only add folders that a tool regenerates on its own. If a folder can hold hand-written or committed work (`dist`, `out`, `lib`, `public`), it does not belong in devdust.
 
 ## Pull requests
 

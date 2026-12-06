@@ -1,35 +1,35 @@
 <div align="center">
 
-# devclean
+# devdust
 
 **Find the gigabytes your old projects are hoarding, and get them back in seconds.**
 
 `node_modules` · Gradle · Flutter · Rust · Python venvs · .NET · Maven · CocoaPods · and more
 
-[![npm](https://img.shields.io/npm/v/devclean?color=cb3837)](https://www.npmjs.com/package/devclean)
-[![CI](https://github.com/Ammarmaster/devclean/actions/workflows/ci.yml/badge.svg)](https://github.com/Ammarmaster/devclean/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/devdust?color=cb3837)](https://www.npmjs.com/package/devdust)
+[![CI](https://github.com/Ammarmaster/devdust/actions/workflows/ci.yml/badge.svg)](https://github.com/Ammarmaster/devdust/actions/workflows/ci.yml)
 ![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
-<img src="docs/demo.svg" alt="devclean scanning a code folder and listing node_modules, Flutter build and Gradle folders by size" width="760">
+<img src="docs/demo.svg" alt="devdust scanning a code folder and listing node_modules, Flutter build and Gradle folders by size" width="760">
 
 </div>
 
 ```bash
-npx devclean ~/code
+npx devdust ~/code
 ```
 
 No install, no config, no dependencies. It scans, shows you what's big and stale, and deletes only what you pick.
 
 ## Why
 
-Every project you ever cloned left something behind: a 500 MB `node_modules`, a 3 GB Flutter `build`, a Rust `target` that quietly hit 4 GB. Most of us work across stacks, so devclean knows a dozen of them, and it checks for the project file before it lists anything.
+Every project you ever cloned left something behind: a 500 MB `node_modules`, a 3 GB Flutter `build`, a Rust `target` that quietly hit 4 GB. Most of us work across stacks, so devdust knows a dozen of them, and it checks for the project file before it lists anything.
 
-The first time I ran devclean on my own projects folder, it found **14 GB** across 85 folders: Flutter builds, Gradle caches, Next.js `.next` folders, and `node_modules` from apps I hadn't opened in months.
+The first time I ran devdust on my own projects folder, it found **14 GB** across 85 folders: Flutter builds, Gradle caches, Next.js `.next` folders, and `node_modules` from apps I hadn't opened in months.
 
 ## What it finds
 
-devclean only touches folders that your tools **rebuild on the next install or build**. A folder counts only when the file that proves it sits next to it.
+devdust only touches folders that your tools **rebuild on the next install or build**. A folder counts only when the file that proves it sits next to it.
 
 | Type | Folders | Must sit next to | Get it back with |
 |---|---|---|---|
@@ -51,8 +51,8 @@ A `build` folder next to `package.json` is **not** touched, because some project
 ## Usage
 
 ```bash
-npx devclean                 # scan the current folder
-npx devclean ~/code          # scan somewhere else
+npx devdust                 # scan the current folder
+npx devdust ~/code          # scan somewhere else
 ```
 
 In the picker:
@@ -71,16 +71,16 @@ In the picker:
 
 ```bash
 # what's big and old?
-npx devclean ~/code --older-than 3m --min-size 200mb --list
+npx devdust ~/code --older-than 3m --min-size 200mb --list
 
 # machine-readable
-npx devclean ~/code --json > report.json
+npx devdust ~/code --json > report.json
 
 # clean every Rust and Node artifact older than 6 months, no questions
-npx devclean ~/code --only node,rust --older-than 6m --delete --yes
+npx devdust ~/code --only node,rust --older-than 6m --delete --yes
 
 # see what would go first
-npx devclean ~/code --delete --dry-run
+npx devdust ~/code --delete --dry-run
 ```
 
 | Option | |
@@ -96,7 +96,7 @@ npx devclean ~/code --delete --dry-run
 
 ## Honest numbers
 
-- **Sizes are what you actually get back.** Hard-linked files (pnpm stores, some Cargo setups) are shared with another copy on disk, so deleting one link frees nothing. devclean doesn't count them. That's why a pnpm `node_modules` can show a few KB.
+- **Sizes are what you actually get back.** Hard-linked files (pnpm stores, some Cargo setups) are shared with another copy on disk, so deleting one link frees nothing. devdust doesn't count them. That's why a pnpm `node_modules` can show a few KB.
 - **Age is when the project was last touched.** It's the newest change among the project's own files, not the artifact folder's date, which changes on every install.
 - **It never follows symlinks or junctions**, never enters `.git`, and skips OS folders (`Windows`, `Program Files`, `AppData`, `~/Library`) and global tool caches (`~/.npm`, `~/.gradle`, `~/.cargo`, …).
 
@@ -106,9 +106,9 @@ Node.js 20 or newer. Works on Windows, macOS and Linux.
 
 ## Contributing
 
-New ecosystems are one entry in [`src/rules.js`](src/rules.js) plus a test. See [CONTRIBUTING.md](CONTRIBUTING.md). Good first issues are labeled [`good first issue`](https://github.com/Ammarmaster/devclean/labels/good%20first%20issue).
+New ecosystems are one entry in [`src/rules.js`](src/rules.js) plus a test. See [CONTRIBUTING.md](CONTRIBUTING.md). Good first issues are labeled [`good first issue`](https://github.com/Ammarmaster/devdust/labels/good%20first%20issue).
 
-If devclean gave you some disk back, a ⭐ helps other people find it.
+If devdust gave you some disk back, a ⭐ helps other people find it.
 
 ## License
 

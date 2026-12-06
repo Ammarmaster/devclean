@@ -19,4 +19,4 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
-      - run: node bin/devclean.js . --list
+      - run: node bin/devdust.js . --list
